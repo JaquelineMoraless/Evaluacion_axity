@@ -53,7 +53,7 @@ export class Rentals implements OnInit {
 
     const headers = this.getHeaders();
 
-this.http.get<any[]>('http://localhost:8080/api/customers', { headers })
+  this.http.get<any[]>('http://localhost:8080/api/customers', { headers })
   .subscribe({
     next: data => {
       this.customers = data;
@@ -76,12 +76,12 @@ this.http.get<any[]>('http://localhost:8080/api/customers', { headers })
         next: data => {
         this.rentals = data;
         this.loading = false;
-         this.cdr.detectChanges();
+        this.cdr.detectChanges();
        },
         error: () => {
-          this.error = 'No fue posible cargar las rentas.';
-          this.loading = false;
-        }
+        this.error = 'No fue posible cargar las rentas.';
+        this.loading = false;
+       }
       });
   }
 
