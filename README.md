@@ -38,6 +38,12 @@ Configurar las siguientes variables de entorno para el backend:
 - `DB_PASSWORD`: contraseña de PostgreSQL.
 - `JWT_SECRET`: clave secreta para generar y validar tokens.
 
+Para iniciar PostgreSQL mediante Docker Compose desde la carpeta principal:
+
+```powershell
+$env:POSTGRES_PASSWORD="TU_CONTRASENA_LOCAL"
+docker compose up -d
+
 ## 5. Ejecución del backend
 
 Abrir una terminal dentro de la carpeta `backend`.
@@ -45,6 +51,10 @@ Abrir una terminal dentro de la carpeta `backend`.
 Configurar las variables de entorno y ejecutar:
 
 ```powershell
+$env:DB_URL="jdbc:postgresql://localhost:5434/renta_vehiculos"
+$env:DB_USERNAME="postgres"
+$env:DB_PASSWORD="TU_CONTRASENA_LOCAL"
+$env:JWT_SECRET="TU_CLAVE_SECRETA"
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -80,7 +90,7 @@ La aplicación estará disponible en:
 
 - Un vehículo rentado no puede asignarse a otra renta activa.
 - Solo los vehículos disponibles y sin problemas mecánicos pueden rentarse.
-- La fecha de devolución prevista debe ser posterior a la fecha de inicio.
+- La fecha de devolución prevista debe ser igual o posterior a la fecha de inicio.
 - Al registrar una devolución, la renta cambia a estado FINALIZADA.
 - Si el vehículo no presenta problemas mecánicos, vuelve a estar DISPONIBLE.
 
@@ -99,3 +109,8 @@ La ejecución de pruebas automatizadas y las pruebas adicionales de integración
 ## 11. Estado del proyecto
 
 Proyecto desarrollado con fines de evaluación técnica y demostración de una aplicación web de renta de vehículos.
+
+## 12. Documentación adicional
+
+- [Documentación técnica](docs/documentacion-tecnica.md)
+- [Guía de instalación y pruebas](docs/guia-pruebas.md)
