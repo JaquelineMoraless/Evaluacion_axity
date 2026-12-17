@@ -1,0 +1,97 @@
+.container {
+  min-height: 100vh;
+  padding: 30px;
+  background: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #18344d;
+  color: white;
+  padding: 20px 30px;
+  border-radius: 10px;
+}
+
+h1, h2 {
+  color: #18344d;
+}
+
+header h1 {
+  color: white;
+}
+
+.form-section, .list-section {
+  background: white;
+  padding: 25px;
+  margin-top: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+label {
+  font-weight: bold;
+  color: #334155;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+button {
+  background: #1d5c85;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #164768;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+th {
+  background: #e2e8f0;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.success {
+  color: #15803d;
+}
+
+@media (max-width: 700px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 12px;
+    overflow-x: auto;
+  }
+}

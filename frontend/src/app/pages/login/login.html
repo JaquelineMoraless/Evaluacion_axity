@@ -1,0 +1,36 @@
+
+<div class="login-container">
+  <div class="login-card">
+    <div class="logo">🚗</div>
+    <h1>Renta de Vehículos</h1>
+    <p class="subtitle">Sistema de administración</p>
+
+    <form (ngSubmit)="login()">
+      <label>Usuario</label>
+      <input
+        type="text"
+        name="username"
+        [(ngModel)]="username"
+        placeholder="Ingresa tu usuario"
+        required
+      >
+
+      <label>Contraseña</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Ingresa tu contraseña"
+        required
+      >
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Ingresando...' : 'Iniciar sesión' }}
+      </button>
+    </form>
+
+    <p class="footer">Acceso exclusivo para empleados</p>
+  </div>
+</div>

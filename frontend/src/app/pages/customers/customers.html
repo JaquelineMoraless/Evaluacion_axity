@@ -1,0 +1,53 @@
+<div class="container">
+  <header>
+    <h1>Administración de clientes</h1>
+    <button type="button" (click)="loadCustomers()">Actualizar lista</button>
+  </header>
+
+  <p class="success" *ngIf="message">{{ message }}</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <section class="form-section">
+    <h2>Registrar cliente</h2>
+
+    <form (ngSubmit)="saveCustomer()">
+      <label>Nombre completo</label>
+      <input name="fullName" [(ngModel)]="customer.fullName" required>
+
+      <label>Dirección</label>
+      <input name="address" [(ngModel)]="customer.address" required>
+
+      <label>Fecha de nacimiento</label>
+      <input type="date" name="birthDate" [(ngModel)]="customer.birthDate" required>
+
+      <label>Teléfono</label>
+      <input name="phone" [(ngModel)]="customer.phone" required>
+
+      <button type="submit">Guardar cliente</button>
+    </form>
+  </section>
+
+  <section class="list-section">
+    <h2>Clientes registrados</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Dirección</th>
+          <th>Fecha de nacimiento</th>
+          <th>Teléfono</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let c of customers">
+          <td>{{ c.fullName }}</td>
+          <td>{{ c.address }}</td>
+          <td>{{ c.birthDate }}</td>
+          <td>{{ c.phone }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

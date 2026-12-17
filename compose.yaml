@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: renta-vehiculos-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: renta_vehiculos
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cambiar_esta_contraseña}
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

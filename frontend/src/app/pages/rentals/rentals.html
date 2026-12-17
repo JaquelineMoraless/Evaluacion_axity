@@ -1,0 +1,80 @@
+<div class="dashboard">
+  <header class="topbar">
+    <div>
+      <h1>Renta de Vehículos</h1>
+      <p>Administración de rentas</p>
+    </div>
+    <button onclick="history.back()">Regresar</button>
+  </header>
+
+  <main class="content">
+    <h2>Registrar una renta</h2>
+
+    <p *ngIf="message" class="success">{{ message }}</p>
+    <p *ngIf="error" class="error">{{ error }}</p>
+
+    <form (ngSubmit)="saveRental()">
+      <label>Cliente</label>
+      <select [(ngModel)]="rental.customerId" name="customerId" required>
+        <option value="">Selecciona un cliente</option>
+        <option *ngFor="let customer of customers" [value]="customer.id">
+          {{ customer.fullName }}
+        </option>
+      </select>
+
+      <label>Vehículo disponible</label>
+      <select [(ngModel)]="rental.vehicleId" name="vehicleId" required>
+        <option value="">Selecciona un vehículo</option>
+        <option *ngFor="let vehicle of availableVehicles" [value]="vehicle.id">
+          {{ vehicle.brand }} {{ vehicle.model }} - {{ vehicle.licensePlate }}
+        </option>
+      </select>
+
+      <label>Fecha de inicio</label>
+      <input type="date" [(ngModel)]="rental.startDate" name="startDate" required>
+
+      <label>Fecha de devolución prevista</label>
+      <input type="date" [(ngModel)]="rental.expectedEndDate" name="expectedEndDate" required>
+
+      <label>Observaciones</label>
+      <textarea [(ngModel)]="rental.notes" name="notes"></textarea>
+
+      <button type="submit">Registrar renta</button>
+    </form>
+
+    <h2>Rentas registradas</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>Vehículo</th>
+          <th>Inicio</th>
+          <th>Devolución prevista</th>
+          <th>Estado</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let rentalItem of rentals">
+          <td>{{ rentalItem.id }}</td>
+          <td>{{ rentalItem.customer?.fullName }}</td>
+          <td>{{ rentalItem.vehicle?.brand }} {{ rentalItem.vehicle?.model }}</td>
+          <td>{{ rentalItem.startDate }}</td>
+          <td>{{ rentalItem.expectedEndDate }}</td>
+          <td>{{ rentalItem.status }}</td>
+          <td>
+            <button
+              *ngIf="rentalItem.status === 'ACTIVA'"
+              type="button"
+              (click)="returnVehicle(rentalItem.id)">
+              Registrar devolución
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</div>

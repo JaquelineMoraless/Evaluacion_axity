@@ -1,0 +1,83 @@
+<div class="container">
+  <header>
+    <h1>Administración de vehículos</h1>
+    <button type="button" (click)="loadVehicles()">Actualizar lista</button>
+  </header>
+
+  <p class="success" *ngIf="message">{{ message }}</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <section class="form-section">
+    <h2>Registrar vehículo</h2>
+
+    <form (ngSubmit)="saveVehicle()">
+      <label>Categoría</label>
+      <select name="categoryId" [(ngModel)]="vehicle.categoryId" required>
+        <option [ngValue]="1">Económico</option>
+        <option [ngValue]="2">Sedán</option>
+        <option [ngValue]="3">SUV</option>
+      </select>
+
+      <label>Marca</label>
+      <input name="brand" [(ngModel)]="vehicle.brand" required>
+
+      <label>Modelo</label>
+      <input name="model" [(ngModel)]="vehicle.model" required>
+
+      <label>Año</label>
+      <input type="number" name="year" [(ngModel)]="vehicle.year" required>
+
+      <label>Placas</label>
+      <input name="licensePlate" [(ngModel)]="vehicle.licensePlate" required>
+
+      <label>Color</label>
+      <input name="color" [(ngModel)]="vehicle.color">
+
+      <label>Tarifa diaria</label>
+      <input type="number" name="dailyRate" [(ngModel)]="vehicle.dailyRate" min="1" required>
+
+      <label>
+        <input type="checkbox" name="hasMechanicalIssues" [(ngModel)]="vehicle.hasMechanicalIssues">
+        Tiene problemas mecánicos
+      </label>
+
+      <label>Observaciones</label>
+      <textarea name="notes" [(ngModel)]="vehicle.notes"></textarea>
+
+      <button type="submit">Guardar vehículo</button>
+    </form>
+  </section>
+
+  <section class="list-section">
+    <h2>Vehículos registrados</h2>
+    <p>Total de vehículos: {{ vehicles.length }}</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Marca</th>
+          <th>Modelo</th>
+          <th>Año</th>
+          <th>Placas</th>
+          <th>Tarifa diaria</th>
+          <th>Estado</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let v of vehicles">
+          <td>{{ v.brand }}</td>
+          <td>{{ v.model }}</td>
+          <td>{{ v.year }}</td>
+          <td>{{ v.licensePlate }}</td>
+          <td>{{ v.dailyRate | currency:'MXN' }}</td>
+          <td>{{ v.status }}</td>
+          <td>
+            <button type="button" (click)="deleteVehicle(v.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

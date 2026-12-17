@@ -1,0 +1,59 @@
+<div class="dashboard">
+
+  <header class="topbar">
+    <div>
+      <h1>Renta de Vehículos</h1>
+      <p>Panel de administración</p>
+    </div>
+    <button (click)="logout()">Cerrar sesión</button>
+  </header>
+
+  <main class="content">
+
+    <h2>Resumen general</h2>
+
+    <p *ngIf="error" class="error">{{ error }}</p>
+
+<div class="cards">
+  <div class="card">
+    <span>Total de rentas</span>
+    <strong>{{ report?.totalRentals ?? 0 }}</strong>
+  </div>
+
+  <div class="card">
+    <span>Rentas activas</span>
+    <strong>{{ report?.activeRentals ?? 0 }}</strong>
+  </div>
+
+  <div class="card">
+    <span>Vehículos disponibles</span>
+    <strong>{{ report?.availableVehicles ?? 0 }}</strong>
+  </div>
+
+  <div class="card">
+    <span>Vehículos rentados</span>
+    <strong>{{ report?.rentedVehicles ?? 0 }}</strong>
+  </div>
+
+  <div class="card">
+    <span>En mantenimiento</span>
+    <strong>{{ report?.maintenanceVehicles ?? 0 }}</strong>
+  </div>
+
+  <div class="card">
+    <span>Rentas finalizadas</span>
+    <strong>{{ report?.finishedRentals ?? 0 }}</strong>
+  </div>
+</div>
+
+    <h2>Administración</h2>
+
+<div class="menu">
+  <div class="menu-item" (click)="goToVehicles()">🚗 Vehículos</div>
+  <div class="menu-item" (click)="goToCustomers()">👥 Clientes</div>
+  <div class="menu-item" (click)="goToRentals()">📋 Rentas</div>
+  <div class="menu-item">📊 Reportes</div>
+</div>
+
+  </main>
+</div>
