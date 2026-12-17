@@ -12,6 +12,7 @@
 
     <p *ngIf="message" class="success">{{ message }}</p>
     <p *ngIf="error" class="error">{{ error }}</p>
+    <p *ngIf="loading">Actualizando información...</p>
 
     <form (ngSubmit)="saveRental()">
       <label>Cliente</label>
@@ -39,7 +40,9 @@
       <label>Observaciones</label>
       <textarea [(ngModel)]="rental.notes" name="notes"></textarea>
 
-      <button type="submit">Registrar renta</button>
+      <button type="submit" [disabled]="saving">
+      {{ saving ? 'Registrando...' : 'Registrar renta' }}
+      </button>
     </form>
 
     <h2>Rentas registradas</h2>
@@ -66,12 +69,13 @@
           <td>{{ rentalItem.expectedEndDate }}</td>
           <td>{{ rentalItem.status }}</td>
           <td>
-            <button
-              *ngIf="rentalItem.status === 'ACTIVA'"
-              type="button"
-              (click)="returnVehicle(rentalItem.id)">
-              Registrar devolución
-            </button>
+     <button
+     *ngIf="rentalItem.status === 'ACTIVA'"
+     type="button"
+     [disabled]="returning"
+     (click)="returnVehicle(rentalItem.id)">
+     {{ returning ? 'Procesando...' : 'Registrar devolución' }}
+     </button>
           </td>
         </tr>
       </tbody>
