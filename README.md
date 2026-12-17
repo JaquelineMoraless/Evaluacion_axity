@@ -22,95 +22,39 @@ El sistema cuenta con autenticación mediante JWT y acceso para empleados.
 
 - `backend/`: API REST desarrollada con Spring Boot.
 - `frontend/`: interfaz web desarrollada con Angular.
-- `database/`: scripts de creación y carga de datos.
-- `docs/`: documentación técnica.
+- `database/`: scripts SQL para creación y carga de datos.
+- `docs/`: documentación técnica y guía de pruebas.
+- `compose.yaml`: configuración de PostgreSQL mediante Docker Compose.
 
 ## 4. Configuración de la base de datos
 
 Se requiere PostgreSQL 17.
 
-Crear una base de datos y ejecutar los scripts SQL incluidos en la carpeta `database`.
+### Opción A. PostgreSQL mediante Docker
 
-Configurar las siguientes variables de entorno para el backend:
-
-- `DB_URL`: dirección de conexión a PostgreSQL.
-- `DB_USERNAME`: usuario de PostgreSQL.
-- `DB_PASSWORD`: contraseña de PostgreSQL.
-- `JWT_SECRET`: clave secreta para generar y validar tokens.
-
-Para iniciar PostgreSQL mediante Docker Compose desde la carpeta principal:
+Desde la carpeta principal del proyecto, ejecutar:
 
 ```powershell
 $env:POSTGRES_PASSWORD="TU_CONTRASENA_LOCAL"
 docker compose up -d
-
-## 5. Ejecución del backend
-
-Abrir una terminal dentro de la carpeta `backend`.
-
-Configurar las variables de entorno y ejecutar:
-
-```powershell
-$env:DB_URL="jdbc:postgresql://localhost:5434/renta_vehiculos"
-$env:DB_USERNAME="postgres"
-$env:DB_PASSWORD="TU_CONTRASENA_LOCAL"
-$env:JWT_SECRET="TU_CLAVE_SECRETA"
-.\mvnw.cmd spring-boot:run
 ```
 
-El backend estará disponible en:
+Esta configuración crea una base de datos llamada `renta_vehiculos` y utiliza el puerto `5434` del equipo.
 
-`http://localhost:8080`
+### Opción B. PostgreSQL instalado localmente
 
-## 6. Ejecución del frontend
+También se puede utilizar una instalación local de PostgreSQL 17. En ese caso, configurar la dirección, puerto, nombre de base de datos, usuario y contraseña correspondientes.
 
-Abrir otra terminal dentro de `frontend` y ejecutar:
+Los scripts SQL se encuentran en la carpeta `database/`:
 
-```powershell
-npm install
-ng serve -o
-```
+- `ddl.sql`: creación de tablas y estructura de la base de datos.
+- `dml.sql`: inserción de datos iniciales.
 
-La aplicación estará disponible en:
+### Variables de entorno del backend
 
-`http://localhost:4200`
+Configurar las siguientes variables:
 
-## 7. Funcionalidades principales
-
-- Inicio de sesión de empleados.
-- Autenticación mediante JWT.
-- Consulta, registro y eliminación de vehículos.
-- Registro y consulta de clientes.
-- Registro de rentas.
-- Control de disponibilidad de vehículos.
-- Registro de devoluciones.
-- Consulta de reportes generales.
-
-## 8. Reglas de negocio
-
-- Un vehículo rentado no puede asignarse a otra renta activa.
-- Solo los vehículos disponibles y sin problemas mecánicos pueden rentarse.
-- La fecha de devolución prevista debe ser igual o posterior a la fecha de inicio.
-- Al registrar una devolución, la renta cambia a estado FINALIZADA.
-- Si el vehículo no presenta problemas mecánicos, vuelve a estar DISPONIBLE.
-
-## 9. Seguridad
-
-El acceso a los endpoints protegidos requiere un token JWT válido. El sistema utiliza el rol EMPLOYEE para los empleados autorizados.
-
-Las contraseñas y claves secretas deben configurarse mediante variables de entorno y no deben publicarse en el repositorio.
-
-## 10. Pruebas y limitaciones
-
-Se realizaron pruebas manuales de inicio de sesión, consulta y registro de vehículos, consulta y registro de clientes, registro de rentas y devolución de vehículos.
-
-La ejecución de pruebas automatizadas y las pruebas adicionales de integración quedan pendientes de documentar.
-
-## 11. Estado del proyecto
-
-Proyecto desarrollado con fines de evaluación técnica y demostración de una aplicación web de renta de vehículos.
-
-## 12. Documentación adicional
-
-- [Documentación técnica](docs/documentacion-tecnica.md)
-- [Guía de instalación y pruebas](docs/guia-pruebas.md)
+- `DB_URL`: dirección de conexión a PostgreSQL.
+- `DB_USERNAME`: usuario de PostgreSQL.
+- `DB_PASSWORD`: contraseña de PostgreSQL.
+- `JWT_SECRET`: clave secre
