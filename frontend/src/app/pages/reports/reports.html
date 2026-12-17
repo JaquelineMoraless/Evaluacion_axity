@@ -1,0 +1,53 @@
+<div class="reports-container">
+
+  <header class="reports-header">
+    <div>
+      <h1>Reportes generales</h1>
+      <p>Resumen del estado del sistema de renta de vehículos</p>
+    </div>
+
+    <button (click)="volver()">Volver al dashboard</button>
+  </header>
+
+  <p *ngIf="loading">Cargando reportes...</p>
+
+  <p *ngIf="error" class="error">
+    {{ error }}
+  </p>
+
+  <div class="reports-grid" *ngIf="report">
+
+    <div class="report-card">
+      <h3>Total de rentas</h3>
+      <p>{{ report.totalRentals }}</p>
+    </div>
+
+    <div class="report-card">
+      <h3>Rentas activas</h3>
+      <p>{{ report.activeRentals }}</p>
+    </div>
+
+    <div class="report-card">
+      <h3>Rentas finalizadas</h3>
+      <p>{{ report.finishedRentals }}</p>
+    </div>
+
+    <div class="report-card">
+      <h3>Vehículos disponibles</h3>
+      <p>{{ report.availableVehicles }}</p>
+    </div>
+
+    <div class="report-card">
+      <h3>Vehículos rentados</h3>
+      <p>{{ report.rentedVehicles }}</p>
+    </div>
+
+    <div class="report-card">
+      <h3>Vehículos en mantenimiento</h3>
+      <p>{{ report.maintenanceVehicles }}</p>
+    </div>
+
+  </div>
+
+</div>
+
